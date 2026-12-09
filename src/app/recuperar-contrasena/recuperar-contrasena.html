@@ -1,0 +1,128 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-2">Piscineros</h3>
+          <p class="text-center text-muted mb-4">Recuperar contraseña</p>
+
+          @if (paso === 1) {
+            <p class="small text-muted mb-3">
+              Ingresa tu usuario o correo electrónico y te enviaremos un código de 6 dígitos para restablecer tu contraseña.
+            </p>
+
+            <form [formGroup]="formSolicitud" (ngSubmit)="solicitarCodigo()">
+              <div class="mb-4">
+                <label class="form-label">Usuario o Correo</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="ejemplo (o ejemplo@piscineros.cl)"
+                  autocomplete="email"
+                >
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary" [disabled]="formSolicitud.invalid || cargando">
+                  @if (cargando) {
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    <span role="status"> Enviando...</span>
+                  } @else {
+                    Enviar código
+                  }
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="alert alert-light border small mb-3">
+              Restableciendo contraseña para <strong>{{ correoObjetivo }}</strong>
+              <button type="button" class="btn btn-link btn-sm p-0 ms-1 align-baseline" (click)="volverAPaso1()">
+                Cambiar correo
+              </button>
+            </div>
+
+            <form [formGroup]="formRestablecer" (ngSubmit)="restablecerContrasena()">
+              <div class="mb-3">
+                <label class="form-label">Código de verificación (6 dígitos)</label>
+                <input
+                  type="text"
+                  class="form-control text-center fw-bold"
+                  style="letter-spacing: 0.35rem;"
+                  formControlName="codigo"
+                  maxlength="6"
+                  inputmode="numeric"
+                  placeholder="000000"
+                  autocomplete="one-time-code"
+                >
+                @if (formRestablecer.get('codigo')?.touched && formRestablecer.get('codigo')?.invalid) {
+                  <div class="form-text text-danger">Ingresa el código numérico de 6 dígitos.</div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Nueva contraseña</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  formControlName="nuevaPassword"
+                  placeholder="Mínimo 6 caracteres y 1 número"
+                  autocomplete="new-password"
+                >
+                @if (formRestablecer.get('nuevaPassword')?.touched && formRestablecer.get('nuevaPassword')?.invalid) {
+                  <div class="form-text text-danger">Debe tener al menos 6 caracteres e incluir un número.</div>
+                }
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Confirmar nueva contraseña</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  formControlName="confirmarPassword"
+                  placeholder="Repite tu nueva contraseña"
+                  autocomplete="new-password"
+                >
+                @if (formRestablecer.get('confirmarPassword')?.touched && formRestablecer.hasError('passwordsNoCoinciden')) {
+                  <div class="form-text text-danger">Las contraseñas no coinciden.</div>
+                }
+              </div>
+
+              <div class="d-grid mb-2">
+                <button type="submit" class="btn btn-primary" [disabled]="formRestablecer.invalid || cargando">
+                  @if (cargando) {
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    <span role="status"> Guardando...</span>
+                  } @else {
+                    Restablecer contraseña
+                  }
+                </button>
+              </div>
+
+              <div class="text-center mt-2">
+                <button
+                  type="button"
+                  class="btn btn-link btn-sm text-decoration-none"
+                  [disabled]="segundosReenvio > 0 || reenviando"
+                  (click)="reenviarCodigo()"
+                >
+                  @if (reenviando) {
+                    Reenviando código...
+                  } @else if (segundosReenvio > 0) {
+                    Reenviar código en {{ segundosReenvio }}s
+                  } @else {
+                    ¿No recibiste el código? Reenviar
+                  }
+                </button>
+              </div>
+            </form>
+          }
+
+          <div class="text-center mt-3 pt-2 border-top">
+            <a routerLink="/login" class="text-decoration-none small">Volver al inicio de sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

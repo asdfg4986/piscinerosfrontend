@@ -8,6 +8,7 @@ import { VisitasLista } from './visitas-lista/visitas-lista';
 import { VisitasNuevo } from './visitas-nuevo/visitas-nuevo';
 import { VisitasEditar } from './visitas-editar/visitas-editar';
 import { LoginComponent } from './login/login';
+import { RecuperarContrasenaComponent } from './recuperar-contrasena/recuperar-contrasena';
 import { authGuard } from './guards/auth-guard';
 import { adminGuard } from './guards/admin-guard';
 import { adminOrExternalGuard } from './guards/admin-or-external-guard';
@@ -70,6 +71,24 @@ export const routes: Routes = [
           return false;
         }
         // Si no tiene sesión, lo dejamos ver el formulario
+        return true;
+      }
+    ]
+  },
+
+  // Ruta para recuperar contraseña (pública solo para invitados)
+  {
+    path: 'recuperar-contrasena',
+    component: RecuperarContrasenaComponent,
+    canActivate: [
+      () => {
+        const auth = inject(AuthService);
+        const router = inject(Router);
+
+        if (auth.estaAutenticado()) {
+          router.navigate(['/dashboard']);
+          return false;
+        }
         return true;
       }
     ]
