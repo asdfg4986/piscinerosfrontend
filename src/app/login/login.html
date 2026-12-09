@@ -32,6 +32,16 @@
               </button>
             </div>
 
+            <div class="text-center mt-3">
+              <a
+                routerLink="/recuperar-contrasena"
+                [state]="{ email: formulario.get('email')?.value }"
+                class="text-decoration-none small"
+              >
+                ¿Olvidaste tu contraseña?
+              </a>
+            </div>
+
           </form>
         </div>
       </div>
