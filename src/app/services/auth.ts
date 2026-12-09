@@ -31,6 +31,15 @@ export class AuthService {
     localStorage.removeItem('roles');
   }
 
+  // Recuperación de contraseña: Paso 1 (solicitar código) y Paso 2 (restablecer)
+  solicitarCodigoRecuperacion(email: string): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/forgot-password`, { email });
+  }
+
+  restablecerContrasena(datos: { email: string; codigo: string; nuevaPassword: string }): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(`${this.apiUrl}/reset-password`, datos);
+  }
+
   // 3. Recuperar el token (lo usaremos más adelante en el interceptor)
   obtenerToken(): string | null {
     return localStorage.getItem('token');
