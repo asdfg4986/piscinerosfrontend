@@ -22,6 +22,9 @@ export class Dashboard implements OnInit {
   proximasVisitas: any[] = [];
   esAdmin: boolean = false;
   esExterno: boolean = false;
+  cargandoClientes: boolean = false;
+  cargandoTecnicos: boolean = false;
+  cargandoVisitas: boolean = false;
   
   get mostrarDirectorioClientes(): boolean {
     return this.esAdmin || this.esExterno;
@@ -46,24 +49,37 @@ export class Dashboard implements OnInit {
   cargarDatos() {
     // Si es admin, cargamos clientes y técnicos
     if (this.esAdmin) {
+      this.cargandoClientes = true;
       this.clienteService.getClientes().subscribe({
         next: (clientes) => {
           this.totalClientes = clientes?.filter((c: any) => c.activo).length || 0;
+          this.cargandoClientes = false;
           this.cdr.detectChanges();
         },
-        error: (err) => console.error('Error cargando clientes', err)
+        error: (err) => {
+          console.error('Error cargando clientes', err);
+          this.cargandoClientes = false;
+          this.cdr.detectChanges();
+        }
       });
 
+      this.cargandoTecnicos = true;
       this.tecnicoService.getTecnicos().subscribe({
         next: (tecnicos) => {
           this.tecnicosActivos = tecnicos?.filter((t: any) => t.activo).length || 0;
+          this.cargandoTecnicos = false;
           this.cdr.detectChanges();
         },
-        error: (err) => console.error('Error cargando técnicos', err)
+        error: (err) => {
+          console.error('Error cargando técnicos', err);
+          this.cargandoTecnicos = false;
+          this.cdr.detectChanges();
+        }
       });
     }
 
     // Visitas
+    this.cargandoVisitas = true;
     if (this.esAdmin) {
       // Calculamos la fecha actual en YYYY-MM-DD
       const hoy = new Date();
@@ -74,13 +90,23 @@ export class Dashboard implements OnInit {
 
       // Pedimos las visitas de hoy, hasta 100 para el dashboard
       this.visitaService.getVisitas(1, 100, fechaHoy, fechaHoy).subscribe({
-        next: (response) => this.procesarVisitas(response.items || []),
-        error: (err) => console.error('Error cargando todas las visitas', err)
+        next: (response) => {
+          this.cargandoVisitas = false;
+          this.procesarVisitas(response.items || []);
+        },
+        error: (err) => {
+          console.error('Error cargando todas las visitas', err);
+          this.cargandoVisitas = false;
+          this.cdr.detectChanges();
+        }
       });
     } else {
       // Obtenemos el ID del técnico desde el token
       const tecnicoId = this.authService.obtenerTecnicoId(); 
-      if (!tecnicoId) return; // Si no hay ID, no cargamos nada
+      if (!tecnicoId) {
+        this.cargandoVisitas = false;
+        return; // Si no hay ID, no cargamos nada
+      }
 
       // Obtenemos detalles del técnico para saber si es externo
       this.tecnicoService.getTecnico(tecnicoId).subscribe({
@@ -99,8 +125,15 @@ export class Dashboard implements OnInit {
       const fechaHoy = `${year}-${month}-${day}`;
 
       this.visitaService.getVisitasPorFecha(tecnicoId, fechaHoy).subscribe({
-        next: (visitas) => this.procesarVisitas(visitas),
-        error: (err) => console.error('Error cargando agenda del técnico', err)
+        next: (visitas) => {
+          this.cargandoVisitas = false;
+          this.procesarVisitas(visitas);
+        },
+        error: (err) => {
+          console.error('Error cargando agenda del técnico', err);
+          this.cargandoVisitas = false;
+          this.cdr.detectChanges();
+        }
       });
     }
   }

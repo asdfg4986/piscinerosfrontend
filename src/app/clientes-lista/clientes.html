@@ -2,7 +2,7 @@
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <div>
       <h2 class="mb-0">Listado de Clientes</h2>
-      <p class="text-muted small mb-0">
+      <p class="text-muted small mb-0" *ngIf="!cargando">
         Mostrando {{ clientesPaginados.length }} de {{ clientesFiltrados.length }} cliente(s)
       </p>
     </div>
@@ -47,105 +47,114 @@
     </div>
   </div>
 
-  <!-- Tabla -->
-  <div class="card shadow-sm overflow-hidden">
-    <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0">
-        <thead>
-          <tr>
-            <th class="ps-3">ID Heredado</th>
-            <th>Nombre</th>
-            <th>Dirección</th>
-            <th>Comuna</th>
-            <th>Teléfono</th>
-            <th *ngIf="esAdmin">Técnico Externo</th>
-            <th>Estado</th>
-            <th class="pe-3 text-end" style="width: 1%; white-space: nowrap;">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (cliente of clientesPaginados; track cliente.id) {
-            <tr>
-              <td class="ps-3">
-                <span class="fw-semibold">{{ cliente.numeroClienteLegacy || 'N/A' }}</span>
-              </td>
-              <td class="fw-medium">{{ cliente.nombre }}</td>
-              <td>{{ cliente.direccion }}</td>
-              <td>{{ cliente.comuna }}</td>
-              <td>{{ cliente.telefono || '-' }}</td>
-              <td *ngIf="esAdmin">
-                <span class="badge bg-secondary" *ngIf="!cliente.nombreTecnicoExterno">Interno</span>
-                <span class="badge bg-info" *ngIf="cliente.nombreTecnicoExterno">{{ cliente.nombreTecnicoExterno }}</span>
-              </td>
-              <td>
-                <span class="badge" [ngClass]="cliente.activo ? 'bg-success' : 'bg-danger'">
-                  {{ cliente.activo ? 'Activo' : 'Inactivo' }}
-                </span>
-              </td>
-              <td class="pe-3 text-end" style="white-space: nowrap;">
-                <div class="d-inline-flex gap-1">
-                  <button class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1" (click)="verVisitas(cliente.id)">
-                    <i class="bi bi-calendar-week"></i>
-                    <span>Visitas</span>
-                  </button>
-                  <button *ngIf="esAdmin" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" (click)="editar(cliente.id)">
-                    <i class="bi bi-pencil"></i>
-                    <span>Editar</span>
-                  </button>
-                  <button *ngIf="esAdmin" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1" (click)="eliminar(cliente.id, cliente.nombre)">
-                    <i class="bi bi-trash"></i>
-                    <span>Eliminar</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="8" class="text-center text-muted py-5">
-                No se encontraron clientes con los filtros aplicados.
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+  <!-- Estado de Carga / Tabla -->
+  @if (cargando) {
+    <div class="card shadow-sm text-center py-5">
+      <div class="spinner-border text-primary mx-auto" role="status">
+        <span class="visually-hidden">Cargando clientes...</span>
+      </div>
+      <p class="text-muted small mt-3 mb-0">Cargando listado de clientes...</p>
     </div>
-  </div>
+  } @else {
+    <div class="card shadow-sm overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th class="ps-3">ID Heredado</th>
+              <th>Nombre</th>
+              <th>Dirección</th>
+              <th>Comuna</th>
+              <th>Teléfono</th>
+              <th *ngIf="esAdmin">Técnico Externo</th>
+              <th>Estado</th>
+              <th class="pe-3 text-end" style="width: 1%; white-space: nowrap;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cliente of clientesPaginados; track cliente.id) {
+              <tr>
+                <td class="ps-3">
+                  <span class="fw-semibold">{{ cliente.numeroClienteLegacy || 'N/A' }}</span>
+                </td>
+                <td class="fw-medium">{{ cliente.nombre }}</td>
+                <td>{{ cliente.direccion }}</td>
+                <td>{{ cliente.comuna }}</td>
+                <td>{{ cliente.telefono || '-' }}</td>
+                <td *ngIf="esAdmin">
+                  <span class="badge bg-secondary" *ngIf="!cliente.nombreTecnicoExterno">Interno</span>
+                  <span class="badge bg-info" *ngIf="cliente.nombreTecnicoExterno">{{ cliente.nombreTecnicoExterno }}</span>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="cliente.activo ? 'bg-success' : 'bg-danger'">
+                    {{ cliente.activo ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+                <td class="pe-3 text-end" style="white-space: nowrap;">
+                  <div class="d-inline-flex gap-1">
+                    <button class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1" (click)="verVisitas(cliente.id)">
+                      <i class="bi bi-calendar-week"></i>
+                      <span>Visitas</span>
+                    </button>
+                    <button *ngIf="esAdmin" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" (click)="editar(cliente.id)">
+                      <i class="bi bi-pencil"></i>
+                      <span>Editar</span>
+                    </button>
+                    <button *ngIf="esAdmin" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1" (click)="eliminar(cliente.id, cliente.nombre)">
+                      <i class="bi bi-trash"></i>
+                      <span>Eliminar</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8" class="text-center text-muted py-5">
+                  No se encontraron clientes con los filtros aplicados.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-  <!-- Paginación Responsiva -->
-  <nav aria-label="Navegación de páginas de clientes" *ngIf="totalPaginas > 1">
-    <ul class="pagination pagination-sm justify-content-center flex-wrap mt-4 mb-1">
-      <li class="page-item" [class.disabled]="paginaActual === 1">
-        <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(1)" title="Primera página">&laquo;</a>
-      </li>
-      <li class="page-item" [class.disabled]="paginaActual === 1">
-        <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual - 1)" title="Anterior">&lsaquo;</a>
-      </li>
-
-      @if (paginasVisibles.length > 0 && paginasVisibles[0] > 1) {
-        <li class="page-item disabled d-none d-sm-inline">
-          <span class="page-link">...</span>
+    <!-- Paginación Responsiva -->
+    <nav aria-label="Navegación de páginas de clientes" *ngIf="totalPaginas > 1">
+      <ul class="pagination pagination-sm justify-content-center flex-wrap mt-4 mb-1">
+        <li class="page-item" [class.disabled]="paginaActual === 1">
+          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(1)" title="Primera página">&laquo;</a>
         </li>
-      }
-
-      @for (pagina of paginasVisibles; track pagina) {
-        <li class="page-item" [class.active]="paginaActual === pagina">
-          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(pagina)">{{ pagina }}</a>
+        <li class="page-item" [class.disabled]="paginaActual === 1">
+          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual - 1)" title="Anterior">&lsaquo;</a>
         </li>
-      }
 
-      @if (paginasVisibles.length > 0 && paginasVisibles[paginasVisibles.length - 1] < totalPaginas) {
-        <li class="page-item disabled d-none d-sm-inline">
-          <span class="page-link">...</span>
+        @if (paginasVisibles.length > 0 && paginasVisibles[0] > 1) {
+          <li class="page-item disabled d-none d-sm-inline">
+            <span class="page-link">...</span>
+          </li>
+        }
+
+        @for (pagina of paginasVisibles; track pagina) {
+          <li class="page-item" [class.active]="paginaActual === pagina">
+            <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(pagina)">{{ pagina }}</a>
+          </li>
+        }
+
+        @if (paginasVisibles.length > 0 && paginasVisibles[paginasVisibles.length - 1] < totalPaginas) {
+          <li class="page-item disabled d-none d-sm-inline">
+            <span class="page-link">...</span>
+          </li>
+        }
+
+        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual + 1)" title="Siguiente">&rsaquo;</a>
         </li>
-      }
-
-      <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
-        <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual + 1)" title="Siguiente">&rsaquo;</a>
-      </li>
-      <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
-        <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(totalPaginas)" title="Última página">&raquo;</a>
-      </li>
-    </ul>
-    <div class="text-center text-muted small mt-1">Página {{ paginaActual }} de {{ totalPaginas }}</div>
-  </nav>
+        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(totalPaginas)" title="Última página">&raquo;</a>
+        </li>
+      </ul>
+      <div class="text-center text-muted small mt-1">Página {{ paginaActual }} de {{ totalPaginas }}</div>
+    </nav>
+  }
 </div>

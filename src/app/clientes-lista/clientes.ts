@@ -16,6 +16,7 @@ import Swal from 'sweetalert2';
 export class Clientes implements OnInit {
   clientes: any[] = [];
   esAdmin: boolean = false;
+  cargando: boolean = false;
 
   // Filtros
   filtroTexto: string = '';
@@ -123,6 +124,7 @@ export class Clientes implements OnInit {
   }
 
   cargarClientes() {
+    this.cargando = true;
     this.clienteService.getClientes().subscribe({
       next: (datos) => {
         if (this.esAdmin) {
@@ -130,9 +132,14 @@ export class Clientes implements OnInit {
         } else {
           this.clientes = datos.filter((c: any) => c.activo === true);
         }
+        this.cargando = false;
         this.cdr.detectChanges(); 
       },
-      error: (err) => console.error('Error:', err)
+      error: (err) => {
+        console.error('Error:', err);
+        this.cargando = false;
+        this.cdr.detectChanges();
+      }
     });
   }
 

@@ -12,7 +12,13 @@
       <div class="card shadow-sm border-primary border-start border-4">
         <div class="card-body">
           <h5 class="card-title text-muted fw-bold mb-1" style="font-size: 0.9rem;">Total de Clientes</h5>
-          <h2 class="mb-0">{{ totalClientes }}</h2>
+          <h2 class="mb-0">
+            @if (cargandoClientes) {
+              <span class="placeholder-glow"><span class="placeholder col-4 rounded"></span></span>
+            } @else {
+              {{ totalClientes }}
+            }
+          </h2>
         </div>
       </div>
     </div>
@@ -20,7 +26,13 @@
       <div class="card shadow-sm border-info border-start border-4">
         <div class="card-body">
           <h5 class="card-title text-muted fw-bold mb-1" style="font-size: 0.9rem;">Visitas Agendadas Hoy</h5>
-          <h2 class="mb-0">{{ visitasHoy }}</h2>
+          <h2 class="mb-0">
+            @if (cargandoVisitas) {
+              <span class="placeholder-glow"><span class="placeholder col-4 rounded"></span></span>
+            } @else {
+              {{ visitasHoy }}
+            }
+          </h2>
         </div>
       </div>
     </div>
@@ -28,7 +40,13 @@
       <div class="card shadow-sm border-warning border-start border-4">
         <div class="card-body">
           <h5 class="card-title text-muted fw-bold mb-1" style="font-size: 0.9rem;">Visitas Pendientes</h5>
-          <h2 class="mb-0">{{ visitasPendientes }}</h2>
+          <h2 class="mb-0">
+            @if (cargandoVisitas) {
+              <span class="placeholder-glow"><span class="placeholder col-4 rounded"></span></span>
+            } @else {
+              {{ visitasPendientes }}
+            }
+          </h2>
         </div>
       </div>
     </div>
@@ -36,7 +54,13 @@
       <div class="card shadow-sm border-success border-start border-4">
         <div class="card-body">
           <h5 class="card-title text-muted fw-bold mb-1" style="font-size: 0.9rem;">Técnicos Activos</h5>
-          <h2 class="mb-0">{{ tecnicosActivos }}</h2>
+          <h2 class="mb-0">
+            @if (cargandoTecnicos) {
+              <span class="placeholder-glow"><span class="placeholder col-4 rounded"></span></span>
+            } @else {
+              {{ tecnicosActivos }}
+            }
+          </h2>
         </div>
       </div>
     </div>
@@ -61,19 +85,28 @@
                 </tr>
               </thead>
               <tbody>
-                <tr *ngFor="let visita of proximasVisitas">
-                  <td class="ps-4">{{ visita.fechaVisita | date:'HH:mm' }}</td>
-                  <td>{{ visita.cliente?.nombre || 'Cliente Desconocido' }}</td>
-                  <td>{{ visita.tecnico?.nombre || 'Sin Asignar' }}</td>
-                  <td>
-                    <span [ngClass]="obtenerClaseEstado(visita.estado)">
-                      {{ estadosVisita[visita.estado] }}
-                    </span>
-                  </td>
-                </tr>
-                <tr *ngIf="proximasVisitas.length === 0">
-                  <td colspan="4" class="text-center py-4 text-muted">No tienes próximas visitas pendientes para hoy.</td>
-                </tr>
+                @if (cargandoVisitas) {
+                  <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">
+                      <span class="spinner-border spinner-border-sm text-primary me-2" role="status"></span>
+                      Cargando visitas de hoy...
+                    </td>
+                  </tr>
+                } @else {
+                  <tr *ngFor="let visita of proximasVisitas">
+                    <td class="ps-4">{{ visita.fechaVisita | date:'HH:mm' }}</td>
+                    <td>{{ visita.cliente?.nombre || 'Cliente Desconocido' }}</td>
+                    <td>{{ visita.tecnico?.nombre || 'Sin Asignar' }}</td>
+                    <td>
+                      <span [ngClass]="obtenerClaseEstado(visita.estado)">
+                        {{ estadosVisita[visita.estado] }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr *ngIf="proximasVisitas.length === 0">
+                    <td colspan="4" class="text-center py-4 text-muted">No tienes próximas visitas pendientes para hoy.</td>
+                  </tr>
+                }
               </tbody>
             </table>
           </div>

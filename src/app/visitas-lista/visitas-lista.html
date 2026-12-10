@@ -5,8 +5,13 @@
         <i class="bi bi-arrow-left"></i>
         <span>Volver a Clientes</span>
       </button>
-      <h2 class="mb-0">Historial de Mantenimientos</h2>
-      <p class="text-muted small mb-0">
+      <h2 class="mb-0">
+        Historial de Mantenimientos
+        @if (clienteNombre) {
+          <span class="text-primary fw-semibold">— {{ clienteNombre }}</span>
+        }
+      </h2>
+      <p class="text-muted small mb-0" *ngIf="!cargando">
         Mostrando {{ visitasPaginadas.length }} de {{ visitasFiltradas.length }} registro(s)
       </p>
     </div>
@@ -54,92 +59,101 @@
     </div>
   </div>
 
-  <!-- Tabla -->
-  <div class="card shadow-sm overflow-hidden">
-    <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0">
-        <thead>
-          <tr>
-            <th class="ps-3">ID</th>
-            <th>Fecha y Hora</th>
-            <th>Técnico</th>
-            <th>Estado</th>
-            <th>Observaciones</th>
-            <th class="pe-3 text-end" style="width: 1%; white-space: nowrap;">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (visita of visitasPaginadas; track visita.id) {
-            <tr>
-              <td class="ps-3 fw-semibold">#{{ visita.id }}</td>
-              <td>{{ visita.fechaVisita | date:'dd/MM/yyyy HH:mm' }}</td>
-              <td>{{ visita.tecnico?.nombre || 'Sin asignar' }}</td>
-              <td>
-                <span class="badge {{ getEstadoInfo(visita.estado).clase }}">
-                  {{ getEstadoInfo(visita.estado).texto }}
-                </span>
-              </td>
-              <td>{{ visita.observaciones || '-' }}</td>
-              <td class="pe-3 text-end" style="white-space: nowrap;">
-                <div class="d-inline-flex gap-1" *ngIf="esAdmin">
-                  <button class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" (click)="editarVisita(visita.id)">
-                    <i class="bi bi-pencil"></i>
-                    <span>Actualizar</span>
-                  </button>
-                  <button class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1" (click)="eliminarVisita(visita.id)">
-                    <i class="bi bi-trash"></i>
-                    <span>Eliminar</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="6" class="text-center text-muted py-5">
-                No hay registros de mantenimiento para este cliente.
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+  <!-- Estado de Carga / Tabla -->
+  @if (cargando) {
+    <div class="card shadow-sm text-center py-5">
+      <div class="spinner-border text-primary mx-auto" role="status">
+        <span class="visually-hidden">Cargando historial...</span>
+      </div>
+      <p class="text-muted small mt-3 mb-0">Cargando historial de mantenimientos...</p>
     </div>
-  </div>
+  } @else {
+    <div class="card shadow-sm overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th class="ps-3">ID</th>
+              <th>Fecha y Hora</th>
+              <th>Técnico</th>
+              <th>Estado</th>
+              <th>Observaciones</th>
+              <th class="pe-3 text-end" style="width: 1%; white-space: nowrap;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (visita of visitasPaginadas; track visita.id) {
+              <tr>
+                <td class="ps-3 fw-semibold">#{{ visita.id }}</td>
+                <td>{{ visita.fechaVisita | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ visita.tecnico?.nombre || 'Sin asignar' }}</td>
+                <td>
+                  <span class="badge {{ getEstadoInfo(visita.estado).clase }}">
+                    {{ getEstadoInfo(visita.estado).texto }}
+                  </span>
+                </td>
+                <td>{{ visita.observaciones || '-' }}</td>
+                <td class="pe-3 text-end" style="white-space: nowrap;">
+                  <div class="d-inline-flex gap-1" *ngIf="esAdmin">
+                    <button class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" (click)="editarVisita(visita.id)">
+                      <i class="bi bi-pencil"></i>
+                      <span>Actualizar</span>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1" (click)="eliminarVisita(visita.id)">
+                      <i class="bi bi-trash"></i>
+                      <span>Eliminar</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="text-center text-muted py-5">
+                  No hay registros de mantenimiento para este cliente.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-  <!-- Paginación Responsiva -->
-  <nav aria-label="Navegación de páginas de visitas" *ngIf="totalPaginas > 1">
-    <ul class="pagination pagination-sm justify-content-center flex-wrap mt-4 mb-1">
-      <li class="page-item" [class.disabled]="paginaActual === 1">
-        <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(1)" title="Primera página">&laquo;</a>
-      </li>
-      <li class="page-item" [class.disabled]="paginaActual === 1">
-        <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual - 1)" title="Anterior">&lsaquo;</a>
-      </li>
-
-      @if (paginasVisibles.length > 0 && paginasVisibles[0] > 1) {
-        <li class="page-item disabled d-none d-sm-inline">
-          <span class="page-link">...</span>
+    <!-- Paginación Responsiva -->
+    <nav aria-label="Navegación de páginas de visitas" *ngIf="totalPaginas > 1">
+      <ul class="pagination pagination-sm justify-content-center flex-wrap mt-4 mb-1">
+        <li class="page-item" [class.disabled]="paginaActual === 1">
+          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(1)" title="Primera página">&laquo;</a>
         </li>
-      }
-
-      @for (pagina of paginasVisibles; track pagina) {
-        <li class="page-item" [class.active]="paginaActual === pagina">
-          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(pagina)">{{ pagina }}</a>
+        <li class="page-item" [class.disabled]="paginaActual === 1">
+          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual - 1)" title="Anterior">&lsaquo;</a>
         </li>
-      }
 
-      @if (paginasVisibles.length > 0 && paginasVisibles[paginasVisibles.length - 1] < totalPaginas) {
-        <li class="page-item disabled d-none d-sm-inline">
-          <span class="page-link">...</span>
+        @if (paginasVisibles.length > 0 && paginasVisibles[0] > 1) {
+          <li class="page-item disabled d-none d-sm-inline">
+            <span class="page-link">...</span>
+          </li>
+        }
+
+        @for (pagina of paginasVisibles; track pagina) {
+          <li class="page-item" [class.active]="paginaActual === pagina">
+            <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(pagina)">{{ pagina }}</a>
+          </li>
+        }
+
+        @if (paginasVisibles.length > 0 && paginasVisibles[paginasVisibles.length - 1] < totalPaginas) {
+          <li class="page-item disabled d-none d-sm-inline">
+            <span class="page-link">...</span>
+          </li>
+        }
+
+        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual + 1)" title="Siguiente">&rsaquo;</a>
         </li>
-      }
-
-      <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
-        <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual + 1)" title="Siguiente">&rsaquo;</a>
-      </li>
-      <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
-        <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(totalPaginas)" title="Última página">&raquo;</a>
-      </li>
-    </ul>
-    <div class="text-center text-muted small mt-1">Página {{ paginaActual }} de {{ totalPaginas }}</div>
-  </nav>
+        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(totalPaginas)" title="Última página">&raquo;</a>
+        </li>
+      </ul>
+      <div class="text-center text-muted small mt-1">Página {{ paginaActual }} de {{ totalPaginas }}</div>
+    </nav>
+  }
 </div>
