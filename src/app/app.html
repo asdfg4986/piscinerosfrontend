@@ -1,20 +1,92 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+<nav class="navbar navbar-expand-lg navbar-dark pisc-navbar mb-4">
   <div class="container">
-    <a class="navbar-brand" routerLink="/dashboard" style="cursor: pointer;">Plataforma Piscineros</a>
-    
-    <!-- Todo lo que esté dentro de este @if solo se verá si hay sesión -->
+    <a class="navbar-brand" [routerLink]="authService.estaAutenticado() ? '/dashboard' : '/login'" (click)="cerrarMenu()">
+      <span class="pisc-brand-dot" aria-hidden="true"></span>
+      <span>Plataforma Piscineros</span>
+    </a>
+
     @if (authService.estaAutenticado()) {
-      <div class="d-flex ms-auto">
-        <!-- Botón que llama a nuestra función cerrarSesion() -->
-        <button class="btn btn-outline-danger btn-sm" (click)="cerrarSesion()">
-          Cerrar Sesión
-        </button>
+      <!-- Botón hamburguesa para móvil / tablet -->
+      <button
+        class="navbar-toggler pisc-toggler"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuAbierto"
+        aria-controls="piscinerosNav"
+        aria-label="Abrir menú de navegación"
+      >
+        <i class="bi" [class.bi-list]="!menuAbierto" [class.bi-x-lg]="menuAbierto"></i>
+      </button>
+
+      <!-- Menú colapsable -->
+      <div class="collapse navbar-collapse" id="piscinerosNav" [class.show]="menuAbierto">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-1 mt-3 mt-lg-0">
+          <li class="nav-item">
+            <a
+              class="nav-link pisc-nav-link"
+              routerLink="/dashboard"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (click)="cerrarMenu()"
+            >
+              <i class="bi bi-speedometer2"></i>
+              <span>Resumen</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a
+              class="nav-link pisc-nav-link"
+              routerLink="/agenda"
+              routerLinkActive="active"
+              (click)="cerrarMenu()"
+            >
+              <i class="bi bi-calendar-week"></i>
+              <span>Agenda</span>
+            </a>
+          </li>
+
+          @if (mostrarClientes) {
+            <li class="nav-item">
+              <a
+                class="nav-link pisc-nav-link"
+                routerLink="/clientes"
+                routerLinkActive="active"
+                (click)="cerrarMenu()"
+              >
+                <i class="bi bi-people"></i>
+                <span>Clientes</span>
+              </a>
+            </li>
+          }
+
+          @if (authService.esAdministrador()) {
+            <li class="nav-item">
+              <a
+                class="nav-link pisc-nav-link"
+                routerLink="/tecnicos"
+                routerLinkActive="active"
+                (click)="cerrarMenu()"
+              >
+                <i class="bi bi-tools"></i>
+                <span>Técnicos</span>
+              </a>
+            </li>
+          }
+        </ul>
+
+        <div class="pisc-nav-actions d-flex align-items-center pt-2 pt-lg-0 mt-2 mt-lg-0">
+          <button class="btn pisc-logout-btn w-100 w-lg-auto d-inline-flex align-items-center justify-content-center gap-2" (click)="cerrarSesion()">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Cerrar Sesión</span>
+          </button>
+        </div>
       </div>
     }
   </div>
 </nav>
 
 <!-- Aquí abajo es donde Angular inyecta la pantalla de Login, Clientes, Visitas, etc. -->
-<div class="container">
+<div class="container pb-5">
   <router-outlet></router-outlet>
 </div>
