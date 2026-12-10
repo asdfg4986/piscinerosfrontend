@@ -36,6 +36,11 @@
 }
 
 @media (max-width: 991.98px) {
+  .navbar-collapse.show {
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
   .pisc-nav-link {
     display: flex;
     width: 100%;

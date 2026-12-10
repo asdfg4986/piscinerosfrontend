@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark pisc-navbar mb-4">
+<nav class="navbar navbar-expand-lg navbar-dark pisc-navbar sticky-top mb-4">
   <div class="container">
     <a class="navbar-brand" [routerLink]="authService.estaAutenticado() ? '/dashboard' : '/login'" (click)="cerrarMenu()">
       <span class="pisc-brand-dot" aria-hidden="true"></span>
