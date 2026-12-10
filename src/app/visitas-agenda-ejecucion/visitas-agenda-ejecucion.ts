@@ -36,6 +36,44 @@ export class VisitasAgendaEjecucion implements OnInit {
     llaves: false,
     llenando: false
   };
+
+  readonly listaTareas: { clave: 'cloro' | 'ph' | 'retrolavado' | 'canastillos' | 'aspirado' | 'cepillado' | 'llaves' | 'llenando'; etiqueta: string; habitual: boolean }[] = [
+    { clave: 'cloro', etiqueta: 'Regulación de cloro', habitual: true },
+    { clave: 'ph', etiqueta: 'Regulación de PH', habitual: true },
+    { clave: 'canastillos', etiqueta: 'Limpieza de canastillos', habitual: true },
+    { clave: 'aspirado', etiqueta: 'Aspirado', habitual: true },
+    { clave: 'cepillado', etiqueta: 'Cepillado', habitual: true },
+    { clave: 'retrolavado', etiqueta: 'Retrolavado y enjuague de filtro', habitual: true },
+    { clave: 'llaves', etiqueta: 'Devolución de llaves', habitual: false },
+    { clave: 'llenando', etiqueta: 'Se deja llenando', habitual: false }
+  ];
+
+  get cantidadTareasMarcadas(): number {
+    return Object.values(this.tareas).filter(Boolean).length;
+  }
+
+  toggleTarea(clave: 'cloro' | 'ph' | 'retrolavado' | 'canastillos' | 'aspirado' | 'cepillado' | 'llaves' | 'llenando') {
+    this.tareas[clave] = !this.tareas[clave];
+  }
+
+  marcarHabituales() {
+    for (const item of this.listaTareas) {
+      if (item.habitual) {
+        this.tareas[item.clave] = true;
+      }
+    }
+  }
+
+  obtenerUrlMaps(cliente: any): string {
+    const query = [cliente?.direccion, cliente?.comuna, 'Chile'].filter(Boolean).join(', ');
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
+
+  obtenerUrlWhatsapp(telefono?: string): string | null {
+    if (!telefono) return null;
+    const digitos = telefono.replace(/\D/g, '');
+    return digitos ? `https://wa.me/${digitos}` : null;
+  }
   
   // Variables para la cámara
   fotoPreview: string | ArrayBuffer | null = null;

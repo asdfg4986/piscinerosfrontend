@@ -1,0 +1,91 @@
+.ejecucion-header {
+  background-color: var(--pisc-navy) !important;
+  color: #ffffff;
+  border-bottom: none;
+  padding: 0.9rem 1.1rem;
+}
+
+.ejecucion-status-pill {
+  background-color: rgba(36, 158, 220, 0.28) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(36, 158, 220, 0.5);
+}
+
+.ejecucion-maps-link {
+  background-color: var(--pisc-surface-subtle);
+  border: 1px solid var(--pisc-border);
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  color: var(--pisc-ink);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ejecucion-maps-link:hover {
+  border-color: var(--pisc-sky);
+  background-color: #f0f9ff;
+}
+
+.ejecucion-whatsapp-btn {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.ejecucion-whatsapp-btn:hover {
+  background-color: #d1fae5;
+  border-color: #6ee7b7;
+  color: #064e3b;
+}
+
+.task-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--pisc-border);
+  background-color: var(--pisc-surface);
+  color: var(--pisc-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.task-tile:hover:not(:disabled) {
+  border-color: var(--pisc-sky);
+}
+
+.task-tile.checked {
+  border-color: var(--pisc-sky);
+  background-color: var(--pisc-sky-tint);
+  color: var(--pisc-navy);
+  font-weight: 600;
+}
+
+.task-check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--pisc-border-strong);
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+}
+
+.task-tile.checked .task-check-box {
+  background-color: var(--pisc-sky);
+  border-color: var(--pisc-sky);
+  color: #ffffff;
+}
+
+.ejecucion-camera-btn {
+  border-style: dashed;
+  border-width: 1.5px;
+  background-color: #f0f9ff;
+}

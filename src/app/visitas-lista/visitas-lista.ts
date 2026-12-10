@@ -4,19 +4,23 @@ import { VisitaService } from '../services/visita';
 import { DatePipe, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import Swal from 'sweetalert2';
-import { AuthService } from '../services/auth';
+import { AuthService } from '../services/auth';
+import { ClienteService } from '../services/cliente';
+import { PaginacionComponent } from '../shared/paginacion/paginacion';
 
 @Component({
   selector: 'app-visitas-lista',
   standalone: true,
-  imports: [DatePipe, CommonModule, FormsModule],
+  imports: [DatePipe, CommonModule, FormsModule, PaginacionComponent],
   templateUrl: './visitas-lista.html',
   styleUrl: './visitas-lista.scss'
 })
 export class VisitasLista implements OnInit {
   visitas: any[] = [];
   clienteId!: number;
-  esAdmin: boolean = false;
+  esAdmin: boolean = false;
+  clienteNombre: string = '';
+  cargando: boolean = false;
 
   // Filtros
   filtroEstado: string = 'Todos';
@@ -25,7 +29,7 @@ export class VisitasLista implements OnInit {
 
   // Paginación
   paginaActual: number = 1;
-  tamañoPagina: number = 10;
+  tamanoPagina: number = 10;
 
   get tecnicosUnicos() {
     const tecnicos = this.visitas.map(v => v.tecnico?.nombre).filter(n => n);
@@ -60,13 +64,13 @@ export class VisitasLista implements OnInit {
   }
 
   get visitasPaginadas() {
-    const inicio = (this.paginaActual - 1) * this.tamañoPagina;
-    const fin = inicio + this.tamañoPagina;
+    const inicio = (this.paginaActual - 1) * this.tamanoPagina;
+    const fin = inicio + this.tamanoPagina;
     return this.visitasFiltradas.slice(inicio, fin);
   }
 
   get totalPaginas() {
-    return Math.max(1, Math.ceil(this.visitasFiltradas.length / this.tamañoPagina));
+    return Math.max(1, Math.ceil(this.visitasFiltradas.length / this.tamanoPagina));
   }
 
   alCambiarFiltro() {
@@ -80,6 +84,11 @@ export class VisitasLista implements OnInit {
     this.paginaActual = 1;
   }
 
+  cambiarTamanoPagina(nuevoTamano: number) {
+    this.tamanoPagina = nuevoTamano;
+    this.paginaActual = 1;
+  }
+
   cambiarPagina(pagina: number) {
     if (pagina >= 1 && pagina <= this.totalPaginas) {
       this.paginaActual = pagina;
@@ -120,7 +129,8 @@ export class VisitasLista implements OnInit {
   }
 
   constructor(
-    private visitaService: VisitaService,
+    private visitaService: VisitaService,
+    private clienteService: ClienteService,
     private route: ActivatedRoute,
     private router: Router,
     private cdr: ChangeDetectorRef,
@@ -131,16 +141,33 @@ export class VisitasLista implements OnInit {
     this.esAdmin = this.authService.esAdministrador();
     // Obtenemos el ID del cliente desde la URL
     this.clienteId = Number(this.route.snapshot.paramMap.get('id'));
+    this.cargarCliente();
     this.cargarVisitas();
   }
 
-  cargarVisitas() {
+  cargarCliente() {
+    this.clienteService.getCliente(this.clienteId).subscribe({
+      next: (cliente) => {
+        this.clienteNombre = cliente?.nombre || '';
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Error al cargar datos del cliente:', err)
+    });
+  }
+
+  cargarVisitas() {
+    this.cargando = true;
     this.visitaService.getVisitasPorCliente(this.clienteId).subscribe({
       next: (datos) => {
-        this.visitas = datos;
+        this.visitas = datos;
+        this.cargando = false;
         this.cdr.detectChanges();
       },
-      error: (err) => console.error('Error al cargar visitas:', err)
+      error: (err) => {
+        console.error('Error al cargar visitas:', err);
+        this.cargando = false;
+        this.cdr.detectChanges();
+      }
     });
   }
 

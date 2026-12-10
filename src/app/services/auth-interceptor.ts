@@ -4,13 +4,14 @@ import { Router } from '@angular/router';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import { AuthService } from './auth';
+import { environment } from '../../environments/environment';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = localStorage.getItem('token');
   let peticionClonada = req;
 
-  // 1. Inyectamos el token si existe
-  if (token) {
+  // 1. Inyectamos el token solo en peticiones dirigidas a nuestra propia API
+  if (token && req.url.startsWith(environment.apiUrl)) {
     peticionClonada = req.clone({
       setHeaders: {
         Authorization: `Bearer ${token}`

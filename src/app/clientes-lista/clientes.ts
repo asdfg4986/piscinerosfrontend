@@ -4,18 +4,20 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../services/auth';
 import { ClienteService } from '../services/cliente';
+import { PaginacionComponent } from '../shared/paginacion/paginacion';
 import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-clientes',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, PaginacionComponent],
   templateUrl: './clientes.html',
   styleUrl: './clientes.scss'
 })
 export class Clientes implements OnInit {
   clientes: any[] = [];
   esAdmin: boolean = false;
+  cargando: boolean = false;
 
   // Filtros
   filtroTexto: string = '';
@@ -24,7 +26,7 @@ export class Clientes implements OnInit {
 
   // Paginación
   paginaActual: number = 1;
-  tamañoPagina: number = 10;
+  tamanoPagina: number = 10;
 
   get comunasUnicas() {
     const comunas = this.clientes.map(c => c.comuna).filter(c => c && c.trim() !== '');
@@ -51,13 +53,13 @@ export class Clientes implements OnInit {
   }
 
   get clientesPaginados() {
-    const inicio = (this.paginaActual - 1) * this.tamañoPagina;
-    const fin = inicio + this.tamañoPagina;
+    const inicio = (this.paginaActual - 1) * this.tamanoPagina;
+    const fin = inicio + this.tamanoPagina;
     return this.clientesFiltrados.slice(inicio, fin);
   }
 
   get totalPaginas() {
-    return Math.max(1, Math.ceil(this.clientesFiltrados.length / this.tamañoPagina));
+    return Math.max(1, Math.ceil(this.clientesFiltrados.length / this.tamanoPagina));
   }
 
   alCambiarFiltro() {
@@ -68,6 +70,11 @@ export class Clientes implements OnInit {
     this.filtroTexto = '';
     this.filtroComuna = '';
     this.filtroEstado = 'Todos';
+    this.paginaActual = 1;
+  }
+
+  cambiarTamanoPagina(nuevoTamano: number) {
+    this.tamanoPagina = nuevoTamano;
     this.paginaActual = 1;
   }
 
@@ -123,6 +130,7 @@ export class Clientes implements OnInit {
   }
 
   cargarClientes() {
+    this.cargando = true;
     this.clienteService.getClientes().subscribe({
       next: (datos) => {
         if (this.esAdmin) {
@@ -130,9 +138,14 @@ export class Clientes implements OnInit {
         } else {
           this.clientes = datos.filter((c: any) => c.activo === true);
         }
+        this.cargando = false;
         this.cdr.detectChanges(); 
       },
-      error: (err) => console.error('Error:', err)
+      error: (err) => {
+        console.error('Error:', err);
+        this.cargando = false;
+        this.cdr.detectChanges();
+      }
     });
   }
 

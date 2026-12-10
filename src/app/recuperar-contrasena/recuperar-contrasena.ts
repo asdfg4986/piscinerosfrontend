@@ -14,6 +14,8 @@ export class RecuperarContrasenaComponent implements OnInit, OnDestroy {
   paso: 1 | 2 = 1;
   cargando = false;
   reenviando = false;
+  mostrarNuevaPassword = false;
+  mostrarConfirmarPassword = false;
   segundosReenvio = 0;
   correoObjetivo = '';
 

@@ -2,12 +2,13 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TecnicoService } from '../services/tecnico';
-import { FormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { PaginacionComponent } from '../shared/paginacion/paginacion';
 
 @Component({
   selector: 'app-tecnicos-lista',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, PaginacionComponent],
   templateUrl: './tecnicos-lista.html'
 })
 export class TecnicosLista implements OnInit {
@@ -16,17 +17,22 @@ export class TecnicosLista implements OnInit {
 
   // Paginación
   paginaActual: number = 1;
-  tamañoPagina: number = 10;
+  tamanoPagina: number = 10;
 
   get totalPaginas(): number {
-    return Math.max(1, Math.ceil(this.tecnicos.length / this.tamañoPagina));
+    return Math.max(1, Math.ceil(this.tecnicos.length / this.tamanoPagina));
   }
 
   get tecnicosPaginados(): any[] {
-    const inicio = (this.paginaActual - 1) * this.tamañoPagina;
-    return this.tecnicos.slice(inicio, inicio + this.tamañoPagina);
+    const inicio = (this.paginaActual - 1) * this.tamanoPagina;
+    return this.tecnicos.slice(inicio, inicio + this.tamanoPagina);
   }
 
+  cambiarTamanoPagina(nuevoTamano: number) {
+    this.tamanoPagina = nuevoTamano;
+    this.paginaActual = 1;
+  }
+
   cambiarPagina(pagina: number) {
     if (pagina >= 1 && pagina <= this.totalPaginas) {
       this.paginaActual = pagina;
