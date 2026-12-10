@@ -43,7 +43,7 @@ export class VisitasAgendaEjecucion implements OnInit {
     { clave: 'canastillos', etiqueta: 'Limpieza de canastillos', habitual: true },
     { clave: 'aspirado', etiqueta: 'Aspirado', habitual: true },
     { clave: 'cepillado', etiqueta: 'Cepillado', habitual: true },
-    { clave: 'retrolavado', etiqueta: 'Retrolavado y enjuague de filtro', habitual: false },
+    { clave: 'retrolavado', etiqueta: 'Retrolavado y enjuague de filtro', habitual: true },
     { clave: 'llaves', etiqueta: 'Devolución de llaves', habitual: false },
     { clave: 'llenando', etiqueta: 'Se deja llenando', habitual: false }
   ];
