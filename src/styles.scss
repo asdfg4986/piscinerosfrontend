@@ -1,1 +1,385 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================================================
+   Piscineros Design System — Híbrido (Cal.com + Snowflake)
+   Estructura SaaS limpia de Cal.com + Paleta acuática profesional de Snowflake
+   ========================================================================== */
+
+:root {
+  /* Brand & Surfaces */
+  --pisc-navy: #042130;
+  --pisc-navy-soft: #0c3347;
+  --pisc-sky: #249edc;
+  --pisc-sky-deep: #11567f;
+  --pisc-sky-tint: #e0f2fe;
+  --pisc-canvas: #f6f9fa;
+  --pisc-surface: #ffffff;
+  --pisc-surface-subtle: #f8fafc;
+
+  /* Ink & Borders */
+  --pisc-ink: #0f172a;
+  --pisc-muted: #535862;
+  --pisc-border: #e2e8f0;
+  --pisc-border-strong: #cbd5e1;
+
+  /* Semantic Status */
+  --pisc-success: #10b981;
+  --pisc-warning: #f59e0b;
+  --pisc-danger: #ef4444;
+  --pisc-info: #0284c7;
+
+  /* Radii & Shadows */
+  --pisc-radius-card: 12px;
+  --pisc-radius-control: 8px;
+  --pisc-shadow-card: 0 1px 3px rgba(4, 33, 48, 0.06), 0 1px 2px rgba(4, 33, 48, 0.04);
+  --pisc-shadow-card-hover: 0 6px 16px rgba(4, 33, 48, 0.08);
+
+  /* Bootstrap 5 Theme Variable Overrides */
+  --bs-font-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-body-bg: var(--pisc-canvas);
+  --bs-body-color: var(--pisc-ink);
+  --bs-secondary-color: var(--pisc-muted);
+  --bs-border-color: var(--pisc-border);
+  --bs-primary: #249edc;
+  --bs-primary-rgb: 36, 158, 220;
+  --bs-info: #0284c7;
+  --bs-info-rgb: 2, 132, 199;
+  --bs-success: #10b981;
+  --bs-success-rgb: 16, 185, 129;
+  --bs-warning: #f59e0b;
+  --bs-warning-rgb: 245, 158, 11;
+  --bs-danger: #ef4444;
+  --bs-danger-rgb: 239, 68, 68;
+  --bs-link-color: #11567f;
+  --bs-link-hover-color: #249edc;
+  --bs-border-radius: 8px;
+  --bs-border-radius-lg: 12px;
+}
+
+/* Base Typography & Canvas */
+html,
+body {
+  background-color: var(--pisc-canvas);
+  color: var(--pisc-ink);
+  font-family: var(--bs-font-sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--pisc-ink);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.text-muted {
+  color: var(--pisc-muted) !important;
+}
+
+/* Navbar (Snowflake Deep Navy) */
+.pisc-navbar {
+  background-color: var(--pisc-navy) !important;
+  border-bottom: 1px solid rgba(36, 158, 220, 0.25);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  box-shadow: 0 2px 8px rgba(4, 33, 48, 0.14);
+}
+
+.pisc-navbar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pisc-brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--pisc-sky);
+  box-shadow: 0 0 0 3px rgba(36, 158, 220, 0.25);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.pisc-logout-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--pisc-radius-control);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.85rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pisc-logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #ffffff;
+}
+
+/* Cards (Cal.com Clean Elevation) */
+.card {
+  background-color: var(--pisc-surface);
+  border: 1px solid var(--pisc-border);
+  border-radius: var(--pisc-radius-card);
+  box-shadow: var(--pisc-shadow-card);
+}
+
+.card.shadow-sm {
+  box-shadow: var(--pisc-shadow-card) !important;
+}
+
+.card.shadow {
+  box-shadow: 0 8px 24px rgba(4, 33, 48, 0.08) !important;
+}
+
+.card-header {
+  background-color: var(--pisc-surface);
+  border-bottom: 1px solid var(--pisc-border);
+  border-top-left-radius: var(--pisc-radius-card) !important;
+  border-top-right-radius: var(--pisc-radius-card) !important;
+}
+
+.card-footer {
+  background-color: var(--pisc-surface-subtle);
+  border-top: 1px solid var(--pisc-border);
+  border-bottom-left-radius: var(--pisc-radius-card) !important;
+  border-bottom-right-radius: var(--pisc-radius-card) !important;
+}
+
+/* Buttons */
+.btn {
+  border-radius: var(--pisc-radius-control);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-sm {
+  font-size: 0.8125rem;
+  border-radius: 7px;
+}
+
+.btn-primary {
+  background-color: var(--pisc-sky);
+  border-color: var(--pisc-sky);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--pisc-sky-deep);
+  border-color: var(--pisc-sky-deep);
+  color: #ffffff;
+}
+
+.btn-primary:disabled,
+.btn-primary.disabled {
+  background-color: #7cc6ea;
+  border-color: #7cc6ea;
+}
+
+.btn-outline-primary {
+  color: var(--pisc-sky-deep);
+  border-color: var(--pisc-border-strong);
+  background-color: var(--pisc-surface);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus-visible {
+  background-color: var(--pisc-sky-tint);
+  border-color: var(--pisc-sky);
+  color: var(--pisc-navy);
+}
+
+.btn-info {
+  background-color: var(--pisc-sky-deep);
+  border-color: var(--pisc-sky-deep);
+  color: #ffffff !important;
+}
+
+.btn-info:hover,
+.btn-info:focus-visible {
+  background-color: var(--pisc-navy);
+  border-color: var(--pisc-navy);
+  color: #ffffff !important;
+}
+
+.btn-outline-secondary {
+  color: var(--pisc-ink);
+  border-color: var(--pisc-border-strong);
+  background-color: var(--pisc-surface);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--pisc-surface-subtle);
+  border-color: #94a3b8;
+  color: var(--pisc-ink);
+}
+
+.btn-outline-dark {
+  color: var(--pisc-navy);
+  border-color: var(--pisc-border-strong);
+  background-color: var(--pisc-surface);
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--pisc-navy);
+  border-color: var(--pisc-navy);
+  color: #ffffff;
+}
+
+.btn-outline-danger {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.btn-outline-danger:hover {
+  background-color: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+/* Tables */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: #f1f7fa;
+  --bs-table-border-color: var(--pisc-border);
+  color: var(--pisc-ink);
+  font-size: 0.875rem;
+}
+
+.table thead th {
+  background-color: var(--pisc-surface-subtle);
+  color: var(--pisc-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--pisc-border);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.table tbody td {
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+  vertical-align: middle;
+}
+
+/* Semantic Status Badges (Soft Tinted Pills — High Contrast Outdoors) */
+.badge {
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.38em 0.8em;
+  letter-spacing: 0.01em;
+}
+
+.badge.bg-primary {
+  background-color: #e0f2fe !important;
+  color: #075985 !important;
+  border: 1px solid #bae6fd;
+}
+
+.badge.bg-info {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd;
+}
+
+.badge.bg-warning {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+  border: 1px solid #fde68a;
+}
+
+.badge.bg-success {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  border: 1px solid #a7f3d0;
+}
+
+.badge.bg-danger {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  border: 1px solid #fecaca;
+}
+
+.badge.bg-secondary,
+.badge.bg-dark {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1;
+}
+
+/* Forms & Inputs */
+.form-label {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--pisc-ink);
+  margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+  border-radius: var(--pisc-radius-control);
+  border: 1px solid var(--pisc-border-strong);
+  font-size: 0.875rem;
+  padding: 0.55rem 0.8rem;
+  color: var(--pisc-ink);
+  background-color: var(--pisc-surface);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--pisc-sky);
+  box-shadow: 0 0 0 3px rgba(36, 158, 220, 0.18);
+}
+
+.form-check-input:checked {
+  background-color: var(--pisc-sky);
+  border-color: var(--pisc-sky);
+}
+
+/* Pagination */
+.pagination .page-link {
+  color: var(--pisc-ink);
+  border-color: var(--pisc-border);
+  border-radius: 7px;
+  margin: 0 2px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--pisc-sky);
+  border-color: var(--pisc-sky);
+  color: #ffffff;
+}
+
+.pagination .page-link:hover {
+  background-color: var(--pisc-sky-tint);
+  border-color: #bae6fd;
+  color: var(--pisc-navy);
+}
+
+/* SweetAlert2 Theme Alignment */
+.swal2-popup {
+  border-radius: var(--pisc-radius-card) !important;
+  font-family: var(--bs-font-sans-serif) !important;
+}
+
+.swal2-confirm {
+  background-color: var(--pisc-sky) !important;
+  border-radius: var(--pisc-radius-control) !important;
+  font-weight: 600 !important;
+}
+
+.swal2-confirm:hover {
+  background-color: var(--pisc-sky-deep) !important;
+}
