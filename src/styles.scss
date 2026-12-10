@@ -330,9 +330,21 @@ h1, h2, h3, h4, h5, h6,
   border-radius: var(--pisc-radius-control);
   border: 1px solid var(--pisc-border-strong);
   font-size: 0.875rem;
-  padding: 0.55rem 0.8rem;
   color: var(--pisc-ink);
   background-color: var(--pisc-surface);
+}
+
+.form-control {
+  padding: 0.55rem 0.8rem;
+}
+
+.form-select {
+  padding: 0.55rem 2.25rem 0.55rem 0.8rem;
+}
+
+.form-select-sm {
+  font-size: 0.8125rem;
+  padding: 0.25rem 2rem 0.25rem 0.65rem;
 }
 
 .form-control:focus,

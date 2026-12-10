@@ -1,0 +1,72 @@
+@if (mostrarBarra) {
+  <nav [attr.aria-label]="ariaLabel" class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 mt-4 px-1">
+    <!-- Rango de registros -->
+    <div class="text-muted small">
+      @if (totalRegistros > 0) {
+        Mostrando <strong class="text-body">{{ registroInicio }}–{{ registroFin }}</strong> de <strong class="text-body">{{ totalRegistros }}</strong>
+      } @else {
+        Página {{ paginaActual }} de {{ totalPaginas }}
+      }
+    </div>
+
+    <!-- Controles de páginas -->
+    @if (totalPaginas > 1) {
+      <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
+        <li class="page-item" [class.disabled]="paginaActual === 1">
+          <button type="button" class="page-link" (click)="irAPagina(1)" [disabled]="paginaActual === 1" title="Primera página" aria-label="Primera página">
+            <i class="bi bi-chevron-double-left"></i>
+          </button>
+        </li>
+        <li class="page-item" [class.disabled]="paginaActual === 1">
+          <button type="button" class="page-link" (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 1" title="Anterior" aria-label="Página anterior">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+        </li>
+
+        @if (paginasVisibles.length > 0 && paginasVisibles[0] > 1) {
+          <li class="page-item disabled d-none d-sm-inline">
+            <span class="page-link">...</span>
+          </li>
+        }
+
+        @for (pagina of paginasVisibles; track pagina) {
+          <li class="page-item" [class.active]="paginaActual === pagina">
+            <button type="button" class="page-link" (click)="irAPagina(pagina)">{{ pagina }}</button>
+          </li>
+        }
+
+        @if (paginasVisibles.length > 0 && paginasVisibles[paginasVisibles.length - 1] < totalPaginas) {
+          <li class="page-item disabled d-none d-sm-inline">
+            <span class="page-link">...</span>
+          </li>
+        }
+
+        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+          <button type="button" class="page-link" (click)="irAPagina(paginaActual + 1)" [disabled]="paginaActual === totalPaginas" title="Siguiente" aria-label="Página siguiente">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </li>
+        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
+          <button type="button" class="page-link" (click)="irAPagina(totalPaginas)" [disabled]="paginaActual === totalPaginas" title="Última página" aria-label="Última página">
+            <i class="bi bi-chevron-double-right"></i>
+          </button>
+        </li>
+      </ul>
+    }
+
+    <!-- Selector de filas por página -->
+    <div class="d-inline-flex align-items-center gap-2 small text-muted">
+      <span>Filas:</span>
+      <select
+        class="form-select form-select-sm w-auto"
+        [value]="tamanoPagina"
+        (change)="alCambiarTamano($event)"
+        aria-label="Filas por página"
+      >
+        @for (opcion of opcionesTamano; track opcion) {
+          <option [value]="opcion" [selected]="opcion === tamanoPagina">{{ opcion }}</option>
+        }
+      </select>
+    </div>
+  </nav>
+}

@@ -119,41 +119,14 @@
     </div>
 
     <!-- Paginación Responsiva -->
-    <nav aria-label="Navegación de páginas de visitas" *ngIf="totalPaginas > 1">
-      <ul class="pagination pagination-sm justify-content-center flex-wrap mt-4 mb-1">
-        <li class="page-item" [class.disabled]="paginaActual === 1">
-          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(1)" title="Primera página">&laquo;</a>
-        </li>
-        <li class="page-item" [class.disabled]="paginaActual === 1">
-          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual - 1)" title="Anterior">&lsaquo;</a>
-        </li>
-
-        @if (paginasVisibles.length > 0 && paginasVisibles[0] > 1) {
-          <li class="page-item disabled d-none d-sm-inline">
-            <span class="page-link">...</span>
-          </li>
-        }
-
-        @for (pagina of paginasVisibles; track pagina) {
-          <li class="page-item" [class.active]="paginaActual === pagina">
-            <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(pagina)">{{ pagina }}</a>
-          </li>
-        }
-
-        @if (paginasVisibles.length > 0 && paginasVisibles[paginasVisibles.length - 1] < totalPaginas) {
-          <li class="page-item disabled d-none d-sm-inline">
-            <span class="page-link">...</span>
-          </li>
-        }
-
-        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
-          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(paginaActual + 1)" title="Siguiente">&rsaquo;</a>
-        </li>
-        <li class="page-item" [class.disabled]="paginaActual === totalPaginas">
-          <a class="page-link" href="javascript:void(0)" (click)="cambiarPagina(totalPaginas)" title="Última página">&raquo;</a>
-        </li>
-      </ul>
-      <div class="text-center text-muted small mt-1">Página {{ paginaActual }} de {{ totalPaginas }}</div>
-    </nav>
+    <app-paginacion
+      [paginaActual]="paginaActual"
+      [totalPaginas]="totalPaginas"
+      [totalRegistros]="visitasFiltradas.length"
+      [tamanoPagina]="tamanoPagina"
+      ariaLabel="Navegación de páginas de visitas"
+      (paginaCambiada)="cambiarPagina($event)"
+      (tamanoPaginaCambiado)="cambiarTamanoPagina($event)"
+    ></app-paginacion>
   }
 </div>

@@ -5,12 +5,13 @@ import { DatePipe, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { AuthService } from '../services/auth';
-import { ClienteService } from '../services/cliente';
+import { ClienteService } from '../services/cliente';
+import { PaginacionComponent } from '../shared/paginacion/paginacion';
 
 @Component({
   selector: 'app-visitas-lista',
   standalone: true,
-  imports: [DatePipe, CommonModule, FormsModule],
+  imports: [DatePipe, CommonModule, FormsModule, PaginacionComponent],
   templateUrl: './visitas-lista.html',
   styleUrl: './visitas-lista.scss'
 })
@@ -28,7 +29,7 @@ export class VisitasLista implements OnInit {
 
   // Paginación
   paginaActual: number = 1;
-  tamañoPagina: number = 10;
+  tamanoPagina: number = 10;
 
   get tecnicosUnicos() {
     const tecnicos = this.visitas.map(v => v.tecnico?.nombre).filter(n => n);
@@ -63,13 +64,13 @@ export class VisitasLista implements OnInit {
   }
 
   get visitasPaginadas() {
-    const inicio = (this.paginaActual - 1) * this.tamañoPagina;
-    const fin = inicio + this.tamañoPagina;
+    const inicio = (this.paginaActual - 1) * this.tamanoPagina;
+    const fin = inicio + this.tamanoPagina;
     return this.visitasFiltradas.slice(inicio, fin);
   }
 
   get totalPaginas() {
-    return Math.max(1, Math.ceil(this.visitasFiltradas.length / this.tamañoPagina));
+    return Math.max(1, Math.ceil(this.visitasFiltradas.length / this.tamanoPagina));
   }
 
   alCambiarFiltro() {
@@ -83,6 +84,11 @@ export class VisitasLista implements OnInit {
     this.paginaActual = 1;
   }
 
+  cambiarTamanoPagina(nuevoTamano: number) {
+    this.tamanoPagina = nuevoTamano;
+    this.paginaActual = 1;
+  }
+
   cambiarPagina(pagina: number) {
     if (pagina >= 1 && pagina <= this.totalPaginas) {
       this.paginaActual = pagina;
