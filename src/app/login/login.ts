@@ -13,6 +13,7 @@ import Swal from 'sweetalert2';
 export class LoginComponent {
   formulario: FormGroup;
   cargando = false;
+  mostrarPassword = false;
   private cdr = inject(ChangeDetectorRef);
 
   constructor(

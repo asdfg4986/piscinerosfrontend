@@ -17,7 +17,22 @@
             <!-- Campo Contraseña -->
             <div class="mb-4">
               <label class="form-label">Contraseña</label>
-              <input type="password" class="form-control" formControlName="password" placeholder="********">
+              <div class="input-group">
+                <input
+                  [type]="mostrarPassword ? 'text' : 'password'"
+                  class="form-control"
+                  formControlName="password"
+                  placeholder="********"
+                >
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  (click)="mostrarPassword = !mostrarPassword"
+                  [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                >
+                  <i class="bi" [class.bi-eye]="!mostrarPassword" [class.bi-eye-slash]="mostrarPassword"></i>
+                </button>
+              </div>
             </div>
 
             <!-- Botón Submit -->

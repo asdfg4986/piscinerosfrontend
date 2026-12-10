@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, HostListener, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { VisitaService } from '../services/visita';
 import { DatePipe, Location, CommonModule } from '@angular/common';
@@ -19,6 +19,7 @@ export class VisitasAgendaDetalle implements OnInit {
 
   visitaId!: number;
   visitaActual: any = null;
+  fotoAmpliada: string | null = null;
 
   ngOnInit() {
     this.visitaId = Number(this.route.snapshot.paramMap.get('id'));
@@ -37,6 +38,19 @@ export class VisitasAgendaDetalle implements OnInit {
 
   volver() {
     this.location.back();
+  }
+
+  abrirLightbox(url: string) {
+    this.fotoAmpliada = url;
+  }
+
+  cerrarLightbox() {
+    this.fotoAmpliada = null;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.cerrarLightbox();
   }
 
   getEstadoInfo() {

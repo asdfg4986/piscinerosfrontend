@@ -9,7 +9,7 @@
   <!-- Summary Cards -->
   <div class="row mb-4">
     <div class="col-md-3 mb-3" *ngIf="esAdmin">
-      <div class="card shadow-sm border-primary border-start border-4">
+      <a routerLink="/clientes" class="card shadow-sm border-primary border-start border-4 text-decoration-none kpi-card-link">
         <div class="card-body">
           <h5 class="card-title text-muted fw-bold mb-1" style="font-size: 0.9rem;">Total de Clientes</h5>
           <h2 class="mb-0">
@@ -20,10 +20,10 @@
             }
           </h2>
         </div>
-      </div>
+      </a>
     </div>
     <div class="col-md-3 mb-3">
-      <div class="card shadow-sm border-info border-start border-4">
+      <a routerLink="/agenda" class="card shadow-sm border-info border-start border-4 text-decoration-none kpi-card-link">
         <div class="card-body">
           <h5 class="card-title text-muted fw-bold mb-1" style="font-size: 0.9rem;">Visitas Agendadas Hoy</h5>
           <h2 class="mb-0">
@@ -34,10 +34,10 @@
             }
           </h2>
         </div>
-      </div>
+      </a>
     </div>
     <div class="col-md-3 mb-3">
-      <div class="card shadow-sm border-warning border-start border-4">
+      <a routerLink="/agenda" class="card shadow-sm border-warning border-start border-4 text-decoration-none kpi-card-link">
         <div class="card-body">
           <h5 class="card-title text-muted fw-bold mb-1" style="font-size: 0.9rem;">Visitas Pendientes</h5>
           <h2 class="mb-0">
@@ -48,10 +48,10 @@
             }
           </h2>
         </div>
-      </div>
+      </a>
     </div>
     <div class="col-md-3 mb-3" *ngIf="esAdmin">
-      <div class="card shadow-sm border-success border-start border-4">
+      <a routerLink="/tecnicos" class="card shadow-sm border-success border-start border-4 text-decoration-none kpi-card-link">
         <div class="card-body">
           <h5 class="card-title text-muted fw-bold mb-1" style="font-size: 0.9rem;">Técnicos Activos</h5>
           <h2 class="mb-0">
@@ -62,7 +62,7 @@
             }
           </h2>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 

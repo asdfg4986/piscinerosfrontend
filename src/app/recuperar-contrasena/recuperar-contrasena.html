@@ -62,13 +62,23 @@
 
               <div class="mb-3">
                 <label class="form-label">Nueva contraseña</label>
-                <input
-                  type="password"
-                  class="form-control"
-                  formControlName="nuevaPassword"
-                  placeholder="Mínimo 6 caracteres y 1 número"
-                  autocomplete="new-password"
-                >
+                <div class="input-group">
+                  <input
+                    [type]="mostrarNuevaPassword ? 'text' : 'password'"
+                    class="form-control"
+                    formControlName="nuevaPassword"
+                    placeholder="Mínimo 6 caracteres y 1 número"
+                    autocomplete="new-password"
+                  >
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="mostrarNuevaPassword = !mostrarNuevaPassword"
+                    [attr.aria-label]="mostrarNuevaPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                  >
+                    <i class="bi" [class.bi-eye]="!mostrarNuevaPassword" [class.bi-eye-slash]="mostrarNuevaPassword"></i>
+                  </button>
+                </div>
                 @if (formRestablecer.get('nuevaPassword')?.touched && formRestablecer.get('nuevaPassword')?.invalid) {
                   <div class="form-text text-danger">Debe tener al menos 6 caracteres e incluir un número.</div>
                 }
@@ -76,13 +86,23 @@
 
               <div class="mb-4">
                 <label class="form-label">Confirmar nueva contraseña</label>
-                <input
-                  type="password"
-                  class="form-control"
-                  formControlName="confirmarPassword"
-                  placeholder="Repite tu nueva contraseña"
-                  autocomplete="new-password"
-                >
+                <div class="input-group">
+                  <input
+                    [type]="mostrarConfirmarPassword ? 'text' : 'password'"
+                    class="form-control"
+                    formControlName="confirmarPassword"
+                    placeholder="Repite tu nueva contraseña"
+                    autocomplete="new-password"
+                  >
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="mostrarConfirmarPassword = !mostrarConfirmarPassword"
+                    [attr.aria-label]="mostrarConfirmarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                  >
+                    <i class="bi" [class.bi-eye]="!mostrarConfirmarPassword" [class.bi-eye-slash]="mostrarConfirmarPassword"></i>
+                  </button>
+                </div>
                 @if (formRestablecer.get('confirmarPassword')?.touched && formRestablecer.hasError('passwordsNoCoinciden')) {
                   <div class="form-text text-danger">Las contraseñas no coinciden.</div>
                 }
