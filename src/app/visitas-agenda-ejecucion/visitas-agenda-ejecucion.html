@@ -1,7 +1,8 @@
-<div class="container mt-4 mb-5" style="max-width: 500px;">
-  
-  <button class="btn btn-link text-decoration-none p-0 mb-3" (click)="volver()">
-    <i class="bi bi-arrow-left"></i> Volver a mi ruta
+<div class="container mt-2 mb-5 px-0 px-sm-3" style="max-width: 520px;">
+
+  <button class="btn btn-link text-decoration-none p-0 mb-3 d-inline-flex align-items-center gap-1 small" (click)="volver()">
+    <i class="bi bi-arrow-left"></i>
+    <span>Volver a mi ruta</span>
   </button>
 
   @if (!visitaActual) {
@@ -10,99 +11,144 @@
     </div>
   } @else {
     <!-- Tarjeta de Información -->
-    <div class="card shadow-sm mb-4 border-0">
-      <div class="card-header bg-primary text-white">
-        <h5 class="mb-0">Ejecución de Mantenimiento</h5>
+    <div class="card shadow-sm mb-4 overflow-hidden">
+      <div class="card-header ejecucion-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-white">Ejecución de Mantenimiento</h5>
+        <span class="badge ejecucion-status-pill">
+          {{ fotoPreview ? 'Listo para finalizar' : 'Falta foto' }}
+        </span>
       </div>
       <div class="card-body">
-        <h4 class="card-title">{{ visitaActual.cliente?.nombre || 'Cliente' }}</h4>
-        <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> {{ visitaActual.cliente?.direccion }}</p>
-        <p class="text-muted mb-1"><i class="bi bi-telephone"></i> {{ visitaActual.cliente?.telefono || 'Teléfono no registrado' }}</p>
-        <p class="text-muted mb-3"><i class="bi bi-clock"></i> {{ visitaActual.fechaVisita | date:'HH:mm' }} hrs</p>
-        
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <h4 class="card-title mb-0">{{ visitaActual.cliente?.nombre || 'Cliente' }}</h4>
+          <span class="small text-muted fw-semibold text-nowrap">
+            <i class="bi bi-clock"></i> {{ visitaActual.fechaVisita | date:'HH:mm' }} hrs
+          </span>
+        </div>
+
+        <a
+          [href]="obtenerUrlMaps(visitaActual.cliente)"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ejecucion-maps-link d-flex align-items-center gap-2 mb-2 text-decoration-none"
+        >
+          <i class="bi bi-geo-alt text-primary"></i>
+          <span class="flex-grow-1 small">{{ visitaActual.cliente?.direccion }}</span>
+          <span class="small fw-semibold text-primary text-nowrap">Maps <i class="bi bi-box-arrow-up-right"></i></span>
+        </a>
+
+        @if (visitaActual.cliente?.telefono) {
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <a [href]="'tel:' + visitaActual.cliente.telefono" class="btn btn-sm btn-outline-secondary w-100 d-inline-flex align-items-center justify-content-center gap-1">
+                <i class="bi bi-telephone text-primary"></i>
+                <span>Llamar</span>
+              </a>
+            </div>
+            <div class="col-6">
+              <a
+                [href]="obtenerUrlWhatsapp(visitaActual.cliente.telefono)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm ejecucion-whatsapp-btn w-100 d-inline-flex align-items-center justify-content-center gap-1"
+              >
+                <i class="bi bi-whatsapp"></i>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        } @else {
+          <p class="text-muted small mb-2"><i class="bi bi-telephone"></i> Teléfono no registrado</p>
+        }
+
         @if (visitaActual.observaciones) {
-          <div class="alert alert-info p-2 small">
+          <div class="alert alert-info p-2 small mb-0 mt-2">
             <strong>{{ visitaActual.estado === 2 ? 'Observaciones:' : 'Instrucciones:' }}</strong> {{ visitaActual.observaciones }}
           </div>
         }
       </div>
     </div>
 
-    <!-- Sección de Evidencia (Cámara) -->
-    <div class="card shadow-sm border-0 border-top border-warning border-4 text-center p-4">
-      <h5 class="mb-3">Evidencia Fotográfica</h5>
-      
-      <!-- Input mágico oculto -->
-      <input type="file" accept="image/*" capture="environment" #inputCamara (change)="onFotoTomada($event)" style="display: none;">
-
-      <!-- Si no hay foto, mostramos el botón grande para abrir cámara -->
-      @if (!fotoPreview) {
-        <button class="btn btn-outline-primary btn-lg p-4 w-100 mb-2" (click)="inputCamara.click()" [disabled]="procesando">
-          <i class="bi bi-camera" style="font-size: 2rem;"></i><br>
-          Tomar Foto
-        </button>
-        <small class="text-muted">Requerido para finalizar la visita</small>
-      }
-
-      <!-- Si hay foto, la mostramos y damos la opción de cambiarla -->
-      @if (fotoPreview) {
-        <div>
-          <img [src]="fotoPreview" class="img-fluid rounded border shadow-sm mb-3" alt="Piscina Limpia">
-          <button class="btn btn-sm btn-outline-secondary mb-3 w-100" (click)="inputCamara.click()" [disabled]="procesando">
-            <i class="bi bi-arrow-repeat"></i> Volver a tomar foto
+    <!-- 1. Tareas Realizadas (Checklist Táctil disponible desde el inicio) -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h5 class="mb-0">1. Tareas Realizadas</h5>
+            <small class="text-muted">{{ cantidadTareasMarcadas }} de {{ listaTareas.length }} marcadas</small>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" (click)="marcarHabituales()" [disabled]="procesando">
+            Marcar habituales
           </button>
         </div>
-      }
+
+        <div class="d-flex flex-column gap-2">
+          @for (item of listaTareas; track item.clave) {
+            <button
+              type="button"
+              class="task-tile"
+              [class.checked]="tareas[item.clave]"
+              (click)="toggleTarea(item.clave)"
+              [disabled]="procesando"
+            >
+              <span>{{ item.etiqueta }}</span>
+              <span class="task-check-box" aria-hidden="true">
+                @if (tareas[item.clave]) {
+                  <i class="bi bi-check-lg"></i>
+                }
+              </span>
+            </button>
+          }
+        </div>
+      </div>
     </div>
 
-    <!-- Botón de Finalizar (Solo aparece si ya se tomó la foto) -->
-    @if (fotoPreview) {
-      <div class="card shadow-sm border-0 border-top border-success border-4 p-4 mt-4 text-start">
-        <h5 class="mb-3 text-center">Tareas Realizadas</h5>
-        
-        <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" id="checkCloro" [(ngModel)]="tareas.cloro">
-          <label class="form-check-label" for="checkCloro">Regulación de cloro</label>
+    <!-- 2. Evidencia Fotográfica (Obligatoria) -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body text-center">
+        <div class="d-flex justify-content-between align-items-center mb-3 text-start">
+          <h5 class="mb-0">2. Evidencia Fotográfica</h5>
+          <span class="badge" [class.bg-success]="fotoPreview" [class.bg-warning]="!fotoPreview">
+            {{ fotoPreview ? 'Lista' : 'Obligatoria' }}
+          </span>
         </div>
-        <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" id="checkPh" [(ngModel)]="tareas.ph">
-          <label class="form-check-label" for="checkPh">Regulación de PH</label>
-        </div>
-        <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" id="checkRetrolavado" [(ngModel)]="tareas.retrolavado">
-          <label class="form-check-label" for="checkRetrolavado">Retrolavado y enjuague de filtro</label>
-        </div>
-        <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" id="checkCanastillos" [(ngModel)]="tareas.canastillos">
-          <label class="form-check-label" for="checkCanastillos">Limpieza de canastillos</label>
-        </div>
-        <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" id="checkAspirado" [(ngModel)]="tareas.aspirado">
-          <label class="form-check-label" for="checkAspirado">Aspirado</label>
-        </div>
-        <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" id="checkCepillado" [(ngModel)]="tareas.cepillado">
-          <label class="form-check-label" for="checkCepillado">Cepillado</label>
-        </div>
-        <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" id="checkLlaves" [(ngModel)]="tareas.llaves">
-          <label class="form-check-label" for="checkLlaves">Devolución de llaves</label>
-        </div>
-        <div class="form-check mb-2">
-          <input class="form-check-input" type="checkbox" id="checkLlenando" [(ngModel)]="tareas.llenando">
-          <label class="form-check-label" for="checkLlenando">Se deja llenando</label>
-        </div>
-      </div>
 
-      <div class="card shadow-sm border-0 border-top border-info border-4 text-center p-4 mt-4">
-        <h5 class="mb-3">Observaciones de la Visita</h5>
+        <input type="file" accept="image/*" capture="environment" #inputCamara (change)="onFotoTomada($event)" style="display: none;">
+
+        @if (!fotoPreview) {
+          <button class="btn btn-outline-primary btn-lg p-4 w-100 mb-2 ejecucion-camera-btn" (click)="inputCamara.click()" [disabled]="procesando">
+            <i class="bi bi-camera" style="font-size: 2rem;"></i><br>
+            Tomar Foto
+          </button>
+          <small class="text-muted">Requerida para habilitar el botón Finalizar Trabajo</small>
+        } @else {
+          <div>
+            <img [src]="fotoPreview" class="img-fluid rounded border shadow-sm mb-3" alt="Piscina Limpia">
+            <button class="btn btn-sm btn-outline-secondary w-100 d-inline-flex align-items-center justify-content-center gap-1" (click)="inputCamara.click()" [disabled]="procesando">
+              <i class="bi bi-arrow-repeat"></i>
+              <span>Volver a tomar foto</span>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- 3. Observaciones de la Visita -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="mb-2">3. Observaciones de la Visita</h5>
         <textarea class="form-control" rows="3" [(ngModel)]="observacionesFinales" placeholder="Opcional. Escribe aquí si hubo algún problema o detalle adicional..."></textarea>
       </div>
+    </div>
 
-      <!-- Sección Firma Cliente (Opcional) -->
-      <div class="card shadow-sm border-0 border-top border-secondary border-4 text-center p-4 mt-4">
-        <h5 class="mb-3">Firma del Cliente <small class="text-muted">(Opcional)</small></h5>
-        
+    <!-- 4. Firma del Cliente (Opcional) -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body text-center">
+        <div class="d-flex justify-content-between align-items-center mb-3 text-start">
+          <h5 class="mb-0">4. Firma del Cliente</h5>
+          <span class="badge bg-secondary">Opcional</span>
+        </div>
+
         @if (!firmaPreview) {
           <button class="btn btn-outline-secondary btn-lg p-3 w-100" (click)="abrirModalFirma()" [disabled]="procesando">
             <i class="bi bi-pen" style="font-size: 1.5rem;"></i><br>
@@ -112,27 +158,41 @@
           <div class="text-center">
             <img [src]="firmaPreview" class="img-fluid border rounded bg-white shadow-sm mb-2" alt="Firma del cliente" style="max-height: 150px;">
             <div class="d-flex gap-2">
-              <button class="btn btn-outline-primary flex-fill" (click)="abrirModalFirma()" [disabled]="procesando">
-                <i class="bi bi-pencil"></i> Cambiar
+              <button class="btn btn-outline-primary flex-fill d-inline-flex align-items-center justify-content-center gap-1" (click)="abrirModalFirma()" [disabled]="procesando">
+                <i class="bi bi-pencil"></i>
+                <span>Cambiar</span>
               </button>
-              <button class="btn btn-outline-danger flex-fill" (click)="eliminarFirma()" [disabled]="procesando">
-                <i class="bi bi-trash"></i> Eliminar
+              <button class="btn btn-outline-danger flex-fill d-inline-flex align-items-center justify-content-center gap-1" (click)="eliminarFirma()" [disabled]="procesando">
+                <i class="bi bi-trash"></i>
+                <span>Eliminar</span>
               </button>
             </div>
           </div>
         }
       </div>
+    </div>
 
-      <div class="d-grid mt-4">
-        <button class="btn btn-success btn-lg shadow" (click)="finalizarTrabajo()" [disabled]="procesando">
-          @if (procesando) {
-            <span class="spinner-border spinner-border-sm"></span> Guardando y subiendo...
-          } @else {
-            <i class="bi bi-check-circle-fill"></i> Finalizar Trabajo
-          }
-        </button>
-      </div>
-    }
+    <!-- Botón Finalizar -->
+    <div class="d-grid mt-3">
+      <button
+        class="btn btn-lg py-3 d-inline-flex align-items-center justify-content-center gap-2"
+        [class.btn-success]="fotoPreview"
+        [class.btn-secondary]="!fotoPreview"
+        (click)="finalizarTrabajo()"
+        [disabled]="procesando || !fotoPreview"
+      >
+        @if (procesando) {
+          <span class="spinner-border spinner-border-sm"></span>
+          <span>Guardando y subiendo...</span>
+        } @else if (!fotoPreview) {
+          <i class="bi bi-camera"></i>
+          <span>Toma la foto para finalizar</span>
+        } @else {
+          <i class="bi bi-check-circle-fill"></i>
+          <span>Finalizar Trabajo</span>
+        }
+      </button>
+    </div>
   }
 </div>
 
